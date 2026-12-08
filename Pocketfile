@@ -1,0 +1,10 @@
+export Sumi do
+  entrypoint "src/sumi.rb"
+
+  assets do
+    font "default", "assets/Rubik-Medium.ttf", size: 126
+    font "body", "assets/Rubik-Medium.ttf", size: 126
+    font "heading", "assets/Arvo-Bold.ttf", size: 126
+    font "icons", "assets/Phosphor.ttf", size: 126, codepoints: Sumi::Icons::PHOSPHOR.values.join("")
+  end
+end
