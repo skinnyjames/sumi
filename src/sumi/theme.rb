@@ -49,8 +49,8 @@ module Sumi
     field :pattern_stripes, :colors, [[180, 83, 42], [216, 130, 46], [221, 167, 58], [127, 143, 94]]
 
     # -- type -----------------------------------------------------------------
-    field :font_body,       :string, "default"           # registered font names
-    field :font_heading,    :string, "heading"
+    field :font_body,       :string, "Sumi/default"           # registered font names
+    field :font_heading,    :string, "Sumi/heading"
     field :size_text,       :int, 16
     field :size_text_sm,    :int, 13
     field :size_heading,    :int, 24
