@@ -67,7 +67,7 @@ module Sumi
 
       if value != @last_prop
         @last_prop = value
-        @list.value = value
+        @list_state.value = value
       end
 
       height = children.sum do |child|

@@ -85,10 +85,9 @@ module Sumi
         tc = sumi_theme.text
       end
 
-
       draw do
         if has_border
-          sumi_raised(x, y, w, h, pressed: pa) do |command|
+          sumi_raised(x, y, w, h, pressed: pa * 2) do |command|
             command.color = bg
             command.border_color = sumi_theme.text
           end

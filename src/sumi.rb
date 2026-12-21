@@ -1,29 +1,6 @@
 require_relative "./sumi/theme"
 require_relative "./sumi/commands"
 
-class Hokusai::Blocks::Vblock < Hokusai::Block
-  computed :justify, default: nil, convert: proc(&:to_sym)
-  computed :align, default: nil, convert: proc(&:to_sym)
-  computed :gap, default: nil, convert: proc(&:to_f)
-
-  def before_render(canvas)
-    canvas.justify = justify if justify
-    canvas.align = align if align
-    canvas.gap = gap if gap
-  end
-end
-
-class Hokusai::Blocks::Hblock < Hokusai::Block
-  computed :justify, default: nil, convert: proc(&:to_sym)
-  computed :align, default: nil, convert: proc(&:to_sym)
-  computed :gap, default: nil, convert: proc(&:to_f)
-
-  def before_render(canvas)
-    canvas.justify = justify if justify
-    canvas.align = align if align
-    canvas.gap = gap if gap
-  end
-end
 
 module Sumi
   def self.theme
@@ -185,6 +162,8 @@ require_relative "./sumi/blocks/list"
 require_relative "./sumi/blocks/dropdown"
 require_relative "./sumi/blocks/tooltip"
 require_relative "./sumi/blocks/slider"
+require_relative "./sumi/blocks/datepicker"
+require_relative "./sumi/blocks/datepicker_field"
 
 module Sumi
   def self.roundness(radius, w, h)
