@@ -6,7 +6,7 @@ module Sumi
     template <<~EOF
     [template]
       vblock { :gap="GAP" }
-        text { 
+        text.label { 
           :content="label_text" 
           :size="sumi_theme.size_text_sm" 
           :color="sumi_theme.text" 
@@ -14,7 +14,7 @@ module Sumi
         }
         vblock { :height="sumi_theme.size_control" }
           slot
-        text { width="100%" :content="feedback" :size="13" :color="support_color" @height_updated="set_feedback_height"}
+        text.feedback { width="100%" :content="feedback" :size="13" :color="support_color" @height_updated="set_feedback_height"}
     EOF
 
     uses(

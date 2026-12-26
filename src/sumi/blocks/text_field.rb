@@ -2,17 +2,17 @@ module Sumi
   class TextField < Hokusai::Block
     include Sumi::Editable
 
-    template do
-      child(Hokusai::Blocks::Empty, &Sumi::Editable::HANDLERS)
-    end
-
     themed :rounding, :shape_radius, convert: proc(&:to_f)
 
     computed :password, default: false
     computed :mask, default: "*"
 
+    attr_reader :layout
+
     def initialize(**args)
-      setup_editable(TextLayout.new)
+      editable_setup
+
+      @layout = TextLayout.new
       @scroll_x = 0.0
       super
     end
@@ -61,7 +61,7 @@ module Sumi
       focus = focused?
       track_focus(focus)
 
-      draw_box(canvas, focus)
+      draw_textbox(canvas, focus)
 
       range = model.selection
       sel = selection_color

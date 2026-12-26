@@ -1,20 +1,18 @@
 module Sumi
-  # Editing surface inside the TextArea's panel. Grows to fit its text;
-  # the panel does the scrolling and clipping.
+  # Public: Growable editing surface
   class TextAreaBody < Hokusai::Block
     include Sumi::Editable
-
-    template do
-      child(Hokusai::Blocks::Empty, &Sumi::Editable::HANDLERS)
-    end
 
     inject :panel_control
     inject :panel_height
 
     computed :min_height, default: 0.0, convert: proc(&:to_f)
 
+    attr_reader :layout
+
     def initialize(**args)
-      setup_editable(TextLayout2D.new)
+      editable_setup
+      @layout = TextLayout2D.new
       @cx = @cy = 0.0
       super
     end
@@ -35,11 +33,12 @@ module Sumi
 
     # Keeps the caret's x across consecutive up/down presses.
     def move_vertical(dir, shift)
-      @goal_x ||= @layout.x_for_idx(model.caret)
+      self.editable_goal_x ||= @layout.x_for_idx(model.caret)
+
       li = @layout.line_index(model.caret) + dir
       idx = if li < 0 then 0
             elsif li >= @layout.lines.size then model.text.size
-            else @layout.idx_for_xy(@goal_x, li * @layout.line_height + 1.0)
+            else @layout.idx_for_xy(editable_goal_x, li * @layout.line_height + 1.0)
             end
       model.move(idx, extend: shift)
     end
@@ -148,9 +147,10 @@ module Sumi
     computed :rows, default: 4, convert: proc(&:to_i)
 
     def initialize(**args)
-      setup_editable(nil)
-      @focused = false
       super
+
+      editable_setup
+      @focused = false
     end
 
     def line_height = (size * 1.3).round.to_f
@@ -168,7 +168,7 @@ module Sumi
     end
 
     def render(canvas)
-      draw_box(canvas, @focused)
+      draw_textbox(canvas, @focused)
 
       inner = canvas.dup
       e = edge

@@ -88,6 +88,8 @@ module Sumi
     template do
       child(Hokusai::Blocks::Hblock) do
         each_child(Sumi::DatePickerDay, :days) do |day|
+          id "sumi_datepicker_day"
+
           prop :key do
             "#{day.value[:day]}-#{day.value[:month]}"
           end

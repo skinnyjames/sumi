@@ -1,4 +1,23 @@
 module Sumi
+  # Public: A model that represents editable and selectable text
+  # 
+  # Examples
+  #
+  #   model = Sumi::TextModel.new("hello world")
+  #   model.select_word_at(8)
+  #   model.selected_text # => "world"
+  #   model.backspace
+  #   model.text # => "hello "
+  #   model.undo
+  #   model.text # => "hello world"
+  #   model.move(:home)
+  #   model.insert("Sumi says, ")
+  #   model.text # => "Sumi says, hello world"
+  #   model.set("Something else")
+  #   model.move(:end)
+  #   model.delete_word_backward
+  #   model.text # => "Something "
+  #   
   class TextModel
     include Calc
 
@@ -25,6 +44,7 @@ module Sumi
       @text = text.to_s.dup
       @caret = min(caret, @text.size)
       @anchor = min(anchor, @text.size)
+      @last_edit = nil
     end
 
     # Public: Get current selection as range from (caret) to (anchor)
@@ -91,6 +111,8 @@ module Sumi
         snapshot(:replace)
       elsif str == " "
         snapshot(:space)
+      elsif str.size > 1
+        snapshot(:paste)
       else
         snapshot(:type)
       end
@@ -137,9 +159,12 @@ module Sumi
       return delete_selection if selection
       return false if caret.zero?
 
+      snapshot(:cut)
       @anchor = word_left(caret)
 
-      delete_selection
+      replace_selection("")
+
+      true
     end
 
     # Public: Deletes the selection
@@ -177,6 +202,7 @@ module Sumi
         end
 
       @anchor = @caret unless extend
+      @last_edit = nil
     end
 
     # Public: Undoes the last chagne
@@ -203,8 +229,18 @@ module Sumi
 
     private
 
+    # Internal: Is this provide char part a word char?
+    # 
+    # char - a character
+    # 
+    # Returns boolean
     def word?(char) = !char.nil? && WORD_REGEX.match?(char)
 
+    # Internal: index of the start of the last word in the text
+    # 
+    # idx - the cursor index
+    # 
+    # Returns the index of the start of the last word
     def word_left(i)
       # if in the start of a non word, go back to the last word
       while i > 0 && !word?(text[i - 1])
@@ -219,6 +255,11 @@ module Sumi
       i
     end
 
+    # Internal: index of the end of the next word
+    # 
+    # idx - the cursor index
+    # 
+    # Returns the index of the end of the next word
     def word_right(i)
       size = text.size
 
@@ -233,6 +274,11 @@ module Sumi
       i
     end
 
+    # Internal: Replaces existing selection
+    # 
+    # value - the string to replace the selection with
+    # 
+    # Returns nothing
     def replace_selection(value)
       range = selection || (caret...caret)
       @text = text[0...range.begin] + value + text[range.end..-1]
@@ -244,8 +290,14 @@ module Sumi
 
     def restore(old_state)
       @text, @caret, @anchor = old_state
+      @last_edit = nil
     end
 
+    # Internal: Save the current state into the undo stack
+    # 
+    # kind - the kind of snapshot (:type, :delete, :space, :type)
+    # 
+    # Returns nothing
     def snapshot(kind)
       now = Hokusai.monotonic
       within_one_second = @last_edit && now - @last_edit[1] < 1.0

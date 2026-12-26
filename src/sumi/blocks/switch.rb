@@ -10,13 +10,15 @@ module Sumi
         end
 
         on :click do |event|
-          @toggled = !@toggled
+          @toggled = value.nil? ? !@toggled : !value
 
           form_item&.change(@toggled)
           emit("change", @toggled)
         end
 
         on :tap do
+          @toggled = value.nil? ? !@toggled : !value
+
           @toggled = !@toggled
 
           form_item&.change(@toggled)
@@ -41,7 +43,7 @@ module Sumi
     animate :hover_anim, duration: 0.15
     animate :toggle_anim, duration: 0.15
     
-    computed :default, default: false
+    computed :value, default: false
     computed :disabled, default: false
     computed :rounding, default: 4.0, convert: proc(&:to_f)
     computed :size, default: nil
@@ -50,7 +52,7 @@ module Sumi
       super
 
       @hovered = false
-      @toggled = !!default
+      @toggled = !!value
     end
 
     def compute_size

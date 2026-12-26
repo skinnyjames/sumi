@@ -1,4 +1,3 @@
-require_relative "./datepicker/date_model"
 require_relative "./datepicker/date_picker_day"
 require_relative "./datepicker/date_picker_heading"
 require_relative "./datepicker/date_picker_nav"
@@ -38,6 +37,7 @@ module Sumi
           end
 
           child(Sumi::DatePickerNav) do
+            id "sumi_datepicker_nav_left"
             static :cursor, "'pointer'"
 
             prop :direction do
@@ -52,6 +52,7 @@ module Sumi
           end
 
           child(Sumi::DatePickerTitle) do
+            id "sumi_datepicker_title"
             static :cursor, "'pointer'"
 
             prop :label do
@@ -64,6 +65,7 @@ module Sumi
           end
 
           child(Sumi::DatePickerNav) do
+            id "sumi_datepicker_nav_right"
             static :cursor, "'pointer'"
 
             prop :direction do
@@ -103,11 +105,14 @@ module Sumi
             end
 
             child(Sumi::Panel) do
+              id "sumi_datepicker_month_panel"
+
               prop :scroll_width do
                 3.0
               end
 
               child(Sumi::List) do
+                id "sumi_datepicker_month_list"
                 prop :value do
                   date_model.month
                 end
@@ -118,6 +123,8 @@ module Sumi
                 end
 
                 each_child(Sumi::ListItem, :months) do |month|
+                  id "sumi_datepicker_month_list_item"
+
                   prop :key do
                     month.value[:month] 
                   end
@@ -138,11 +145,15 @@ module Sumi
             end
 
             child(Sumi::Panel) do
+              id "sumi_datepicker_year_panel"
+
               prop :scroll_width do
                 3.0
               end
               
               child(Sumi::List) do
+                id "sumi_datepicker_year_list"
+
                 prop :value do
                   date_model.year
                 end
@@ -155,6 +166,8 @@ module Sumi
                 end
     
                 each_child(ListItem, :years) do |year| 
+                  id "sumi_datepicker_year_list_item"
+
                   prop :font_size do
                     14.0
                   end
@@ -236,6 +249,7 @@ module Sumi
 
       @date_model = DateModel.new(value, max: max_date, min: min_date, type: type)
       @last = value
+      @last_type = type
       compute_rows
       compute_size
     end
@@ -260,6 +274,14 @@ module Sumi
     end
 
     def render(canvas)
+      if @last_type != type
+        unless %w[single multiple range].include?(type.to_s)
+          raise Hokusai::Error.new("Invalid datepicker type: #{type}") 
+        end
+        @date_model.type = type
+        @last_type = type
+      end
+
       if @last != value
         date_model.value = value
         compute_rows

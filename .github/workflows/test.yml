@@ -1,0 +1,31 @@
+name: test
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      hokusai_version:
+        description: hokusai-pocket version (blank uses the default)
+        required: false
+
+env:
+  HOKUSAI_VERSION: ${{ inputs.hokusai_version || vars.HOKUSAI_VERSION || '0.11.1' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: deps
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1 libgl1-mesa-dri libxrandr2 libxinerama1 libxcursor1 libxi6
+      - name: install hokusai-pocket
+        run: |
+          curl -fL -o hokusai.tar.gz "https://github.com/skinnyjames/hokusai-pocket/releases/download/$HOKUSAI_VERSION/hokusai-pocket-x86-linux.tar.gz"
+          tar -xzf hokusai.tar.gz
+          chmod 755 hokusai-pocket-linux/hokusai-pocket
+      - name: test
+        run: xvfb-run -a -s "-screen 0 1280x1024x24" ./hokusai-pocket-linux/hokusai-pocket run:target=test/test.rb
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failure-screenshots
+          path: failure-*.png

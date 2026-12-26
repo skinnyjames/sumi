@@ -7,6 +7,7 @@ module Sumi
   #   # populates an array of increasing character widths.
   #   layout.update("foo", monospace_font, 12)
   #   layout.prefix #=> [0.0, 8.0, 16.0, 24.0]
+  #   layout.width #=> 24.0
   #   layout.x_for_idx(2) # => 16.0
   #   layout.idx_for_x(19.0) # => 2
   #

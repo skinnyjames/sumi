@@ -58,11 +58,11 @@ module Sumi
 
     template <<~EOF
     [template]
-      vblock
+      vblock.sumi_tooltip
         vblock { @hover="show" @mouseout="hide" }
           slot
         [if="visible"]
-          bubble { z="2" :alpha="alpha" :padding="padding" :zposition="zposition" :width="bw" :height="bh" :label="label" :font="user_font" }
+          bubble.sumi_tooltip_bubble { z="2" :alpha="alpha" :padding="padding" :zposition="zposition" :width="bw" :height="bh" :label="label" :font="user_font" }
     EOF
 
     uses(

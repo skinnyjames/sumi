@@ -28,10 +28,12 @@ module Sumi
 
         on :click do |event|
           emit("click", event)
+          event.stop
         end
 
         on :tap do |event|
           emit("tap", event)
+          event.stop
         end
       end
     end
@@ -108,69 +110,5 @@ module Sumi
       
       yield canvas
     end
-
-    # def render(canvas)
-    #   ha = hover_anim(@hover ? 1.0 : 0.0)
-    #   bw = sumi_theme.shape_border
-
-    #   pa = press_anim(@pressed ? 1.0 : 0.0)
-    #   inset = pa
-
-    #   x = canvas.x
-    #   y = canvas.y
-    #   w = canvas.width
-    #   h = canvas.height
-
-    #   case variant
-    #   when "filled"
-    #     border = nil
-    #     bg = background || sumi_theme.text
-    #     tc = color || sumi_theme.bg
-    #     hbg = Sumi.mix(bg, sumi_theme.text_muted, 0.35)
-    #   when "ghost"
-    #     border = nil
-    #     bg = nil
-    #     tc = color || sumi_theme.text
-    #     hbg = sumi_theme.fill
-    #   else
-    #     border = color || sumi_theme.text
-    #     bg = background || sumi_theme.surface
-    #     tc = color || sumi_theme.text
-    #     hbg = sumi_theme.fill
-    #   end
-
-    #   fill = bg ? Sumi.mix(bg, hbg, ha) : Hokusai::Color.new(hbg.r, hbg.g, hbg.b, (255 * ha).round)
-    #   pressed_bg = Sumi.mix(hbg, sumi_theme.text_faint, 0.25)
-    #   fill = Sumi.mix(fill, pressed_bg, pa)
-
-    #   label = content.to_s
-    #   fs = font_size
-    #   tw = Hokusai.fonts.active.measure(label, fs)[0]
-    #   tx = (x + ((w - tw) / 2.0))
-    #   ty = (y + ((h - fs) / 2.0))
-
-    #   draw do
-    #     if border
-    #       rect(x, y, w, h) do |command|
-    #         command.round = rounding
-    #         command.outline = Hokusai::Outline.new(bw, bw, bw, bw)
-    #         command.outline_color = border_color
-    #         command.color = fill
-    #       end
-    #     else
-    #       rect(x, y, w, h) do |command|
-    #         command.round = rounding
-    #         command.color = fill
-    #       end
-    #     end
-
-    #     text(label, tx, ty) do |command|
-    #       command.size = fs
-    #       command.color = tc
-    #     end
-    #   end
-
-    #   yield canvas
-    # end
   end
 end

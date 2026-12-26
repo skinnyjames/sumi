@@ -23,7 +23,7 @@ module Sumi
         clipped { :auto="autoclip" :offset="offset" }
           dynamic { @size_updated="set_size" }
             slot
-        empty {
+        empty.sumi_panel_scrollbar {
           cursor="pointer"
           :width="bar_room"
           @mousedown="on_mousedown"

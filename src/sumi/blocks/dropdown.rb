@@ -58,7 +58,7 @@ module Sumi
     template <<-EOF
     [template]
     vblock { :gap="10.0" }
-      text_field { 
+      text_field.sumi_dropdown_textfield { 
         :value="field_value"
         :placeholder="placeholder" 
         @click="prevent" 

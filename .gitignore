@@ -3,3 +3,5 @@ sumi.zip
 demo/ink.rb
 demo/ease.rb
 .DS_Store
+date.rb
+failure-*.png

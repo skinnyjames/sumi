@@ -46,13 +46,17 @@ module Sumi
     inject :form_item
 
     def toggle!
-      @checked = !@checked
+      @checked = checked.nil? ? !@checked : !checked
+
+      sync_checked
+
       form_item&.commit(@checked)
       emit("change", @checked)
     end
 
     def sync_checked
       return if checked.nil? || checked == @last_prop
+
       @last_prop = checked
       @checked = checked
     end
