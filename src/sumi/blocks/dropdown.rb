@@ -64,7 +64,7 @@ module Sumi
         @click="prevent" 
         @change="on_type"
         @submit="on_submit"
-        @mousedown="open_panel"
+        @mousedown="on_press"
         @focus="open_panel" 
         @blur="close_panel" 
         @move="on_move"
@@ -107,6 +107,13 @@ module Sumi
     def on_type(v)
       @field_value = v
       emit("query", v) if trigger == "change"
+    end
+
+    def on_press(event)
+      return unless event.left.clicked
+
+      event.stop
+      open_panel
     end
 
     def on_move(dir)

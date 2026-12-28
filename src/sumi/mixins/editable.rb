@@ -287,7 +287,7 @@ module Sumi
     #           If triple clicked, select all the text.
     # 
     def editable_mousedown(event)
-      return if @editable_mouse_down || !event.left.down
+      return if @editable_mouse_down || !event.left.clicked
 
       focus!
 
