@@ -115,7 +115,9 @@ module Sumi
           when :down  then list.move(1)
           when :home  then list.move_to(0)
           when :end   then list.move_to(-1)
-          when :enter then list.activate(list.value)
+          when :enter
+            event.stop
+            list.activate(list.value)
           end
         end
       end
