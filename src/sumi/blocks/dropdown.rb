@@ -14,7 +14,7 @@ module Sumi
       @click="prevent"
       @content_height="emit_content_height"
     }
-      list
+      list.sumi_dropdown_list
         slot
     EOF
 
@@ -67,6 +67,7 @@ module Sumi
         @mousedown="open_panel"
         @focus="open_panel" 
         @blur="close_panel" 
+        @move="on_move"
       }
       dropdown_panel { @content_height="set_content_height" :show="panel_visible" z="2" :height="dheight" }
         slot
@@ -108,7 +109,15 @@ module Sumi
       emit("query", v) if trigger == "change"
     end
 
+    def on_move(dir)
+      return open_panel unless @show_panel
+
+      list_state.move(dir)
+    end
+
     def on_submit(v)
+      return list_state.select(list_state.value) if list_state.moved
+
       emit("query", v) if trigger == "submit"
     end
 
@@ -130,8 +139,10 @@ module Sumi
           emit("change", v)
         end,
         ->(v) do
+          list_state.select(v) if list_state.moved
           emit("activate", v)
-        end
+        end,
+        ->(v) {}
       )
     end
     

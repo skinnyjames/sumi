@@ -37,6 +37,23 @@ class DropdownSpec < Sumi::Test
     end
   end
 
+  test "dropdown textfield can be keyed up/down" do
+    with_app(klass) do |client, app|
+      client.block(".sumi_dropdown_textfield #sumi_editable") do |block|
+        block.mousedown
+        expect(client.blocks("#list_item")).not_to eql([]), "panel did not open"
+
+        block.send_keys([:down, :down, :down, :up])
+        expect(app.value).to be(nil), "arrows should not pick"
+
+        block.send_keys([:enter])
+      end
+
+      expect(app.value).to eql(2)
+      expect(client.blocks("#list_item")).to eql([])
+    end
+  end
+
   test "dropdown items can be filtered" do
     with_app(klass) do |client, app|
       client.block(".sumi_dropdown_textfield #sumi_editable") do |block|

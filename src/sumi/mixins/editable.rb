@@ -43,6 +43,7 @@ module Sumi
     def self.make_props(base)
       base.inject :theme
       base.inject :form_item
+      base.inject :keyboard
 
       base.themed :color,             :text,              convert: Hokusai::Color
       base.themed :placeholder_color, :text_faint,        convert: Hokusai::Color
@@ -223,9 +224,12 @@ module Sumi
     
     def track_focus(focus)
       return if focus == @editable_was_focused
-
+      
+      focus ? keyboard&.show(self) : keyboard&.hide(self)
+      
       emit(focus ? "focus" : "blur")
       form_item&.blur(model.text) if @editable_was_focused
+      
       @editable_was_focused = focus
     end
 
@@ -285,6 +289,8 @@ module Sumi
     def editable_mousedown(event)
       return if @editable_mouse_down || !event.left.down
 
+      focus!
+
       @editable_mouse_down = true
       @editable_granularity = case event.left.click_count
         when 2 then select_word(event.pos); :word
@@ -309,6 +315,7 @@ module Sumi
     # Touch Handlers
     # ----
     def editable_tap(event)
+      keyboard&.show(self)
       place_caret(event.pos)
       focus!
     end

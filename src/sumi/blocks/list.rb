@@ -2,32 +2,39 @@ module Sumi
   class ListState
     attr_accessor :value
     attr_accessor :reveal
+    attr_accessor :moved
 
-    def initialize(on_select, on_activate)
+    def initialize(on_select, on_activate, on_move = on_select)
       @value = nil
       @items = []
       @on_select = on_select
       @on_activate = on_activate
+      @on_move = on_move
     end
 
     def register(item) = (@items << item unless @items.include?(item))
     def unregister(item) = @items.delete(item)
     def selected?(v) = @value == v
     def clear_items = @items.clear
-    
+
     def select(v)
       @value = v
+      @moved = false
       @on_select.call(v)
     end
 
     def activate(v) = @on_activate.call(v)   # double-click / enter
 
     def move(delta)
-      return if @items.empty?
       i = @items.index { |it| it.value == @value } || -1
-      i = clamp(i + delta, 0, @items.size - 1)
-      select(@items[i].value)
-      @reveal = @items[i].value
+      move_to(clamp(i + delta, 0, @items.size - 1))
+    end
+
+    def move_to(i)
+      return if @items.empty?
+      @value = @reveal = @items[i].value
+      @moved = true
+      @on_move.call(@value)
     end
 
     private
@@ -85,6 +92,7 @@ module Sumi
     template do
       child(Hokusai::Blocks::Empty) do
         static :cursor, "'pointer'"
+        id "sumi_list_item"
 
         on :click do |event|
           next unless @visible
@@ -159,6 +167,11 @@ module Sumi
       if list&.reveal == value
         panel_control&.scroll_into_view(canvas.y, canvas.y + canvas.height)
         list.reveal = nil
+      end
+
+      unless @visible
+        @hovered = false
+        return
       end
 
       t = sumi_theme

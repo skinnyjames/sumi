@@ -21,12 +21,12 @@ module Sumi
     def caret_index_at(pos) = @layout.idx_for_x(pos.x - @tx + @scroll_x)
     def char_index_at(pos) = @layout.char_at_x(pos.x - @tx + @scroll_x)
     def scroll_by(dx, _dy) = @scroll_x -= dx
-    def move_vertical(_dir, _shift) = nil
     def line_home = 0
     def line_end = model.text.size
     def on_enter = emit("submit", model.text.dup)
     def clean_paste(t) = t.split("\n").join(" ")
     def copyable? = !password
+    def move_vertical(dir, _shift) = emit("move", dir)
 
     def display_text
       return model.text unless password

@@ -1548,6 +1548,7 @@ module Sumi
 
     computed! :type
     computed :center, default: true
+    computed :fill, default: false
 
     themed :size, :size_text
     themed :color, :text
@@ -1568,7 +1569,7 @@ module Sumi
     end
     
     def render(canvas)
-      if (font = Hokusai.fonts.get("Sumi/icons"))
+      if (font = fill ? Hokusai.fonts.get("Sumi/icons-fill") : Hokusai.fonts.get("Sumi/icons"))
         x, y = center ? center_in(canvas, size) : [canvas.x, canvas.y]
         glyph = get_icon_from_type
         clr = color

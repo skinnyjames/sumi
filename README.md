@@ -6,8 +6,10 @@ A component library for hokusai-pocket.
 
 # Difference between stock hokusai-pocket components
 
-Claude was used to iterate on these components, especially in approaching different strategies for handling
+Claude was used to initially iterate on some these components, especially in approaching different strategies for handling
 text input.  Splitting out the text model and layout into separate classes makes the approach a lot cleaner that stock hokusai.
+
+Components have since been refactored and rewritten by hand.
 
 There is also an editable theme.
 
