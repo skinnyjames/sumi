@@ -8,7 +8,7 @@ on:
         required: false
 
 env:
-  HOKUSAI_VERSION: ${{ inputs.hokusai_version || vars.HOKUSAI_VERSION || '0.11.1' }}
+  HOKUSAI_VERSION: ${{ inputs.hokusai_version || vars.HOKUSAI_VERSION || '0.11.2' }}
 
 jobs:
   test:
